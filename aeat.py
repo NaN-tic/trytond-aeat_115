@@ -601,3 +601,19 @@ class Register(ModelSQL, ModelView):
     def on_change_with_currency(self, name=None):
         return (self.report and self.report.currency
             and self.report.currency.id or None)
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.party:
+            parts.append(self.party.rec_name)
+        if self.report:
+            parts.append(self.report.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('party.rec_name', *clause[1:]),
+            ('report.rec_name', *clause[1:]),
+            ]
