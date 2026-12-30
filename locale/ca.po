@@ -361,3 +361,27 @@ msgstr "Resultat"
 msgctxt "view:aeat.115.report:"
 msgid "Settlement"
 msgstr "Liquidació"
+
+msgctxt "model:aeat.115.mapping,string:"
+msgid "Aeat 115 Mapping"
+msgstr "Mapeig codis d'impostos AEAT 115"
+
+msgctxt "model:aeat.115.mapping-account.tax.code,string:"
+msgid "Aeat 115 Mapping - Account Tax Code"
+msgstr "Relació del model 115 de l'AEAT amb el codi d'impost"
+
+msgctxt "model:aeat.115.mapping-account.tax.code.template,string:"
+msgid "Aeat 115 Mapping - Account Tax Code Template"
+msgstr "Relació Mapeig AEAT 115 Codis d'impost"
+
+msgctxt "model:aeat.115.report,string:"
+msgid "Aeat 115 Report"
+msgstr "Informe AEAT 115"
+
+msgctxt "model:aeat.115.report.register,string:"
+msgid "Aeat 115 Report Register"
+msgstr "Registre AEAT 115"
+
+msgctxt "model:aeat.115.template.mapping,string:"
+msgid "Aeat 115 Template Mapping"
+msgstr "Mapeig plantilles codis d'impostos AEAT 115"
