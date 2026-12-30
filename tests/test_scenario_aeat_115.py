@@ -37,8 +37,22 @@ class Test(unittest.TestCase):
 
         today = datetime.date.today()
 
-        # Activate modules
-        activate_modules(['aeat_115', 'account_es', 'account_invoice'])
+        # account_es looks up Spain and its subdivisions during activation.
+        config = activate_modules('country')
+        Country = Model.get('country.country')
+        spain = Country(name='Spain', code='ES', code3='ESP')
+        spain.subdivisions.new(name='Ceuta', code='ES-CE')
+        spain.subdivisions.new(name='Melilla', code='ES-ML')
+        spain.subdivisions.new(name='Canarias', code='ES-CN')
+        spain.save()
+
+        Module = Model.get('ir.module')
+        modules = ['aeat_115', 'account_es', 'account_invoice']
+        records = Module.find([('name', 'in', modules)])
+        self.assertCountEqual([record.name for record in records], modules)
+        Module.click(records, 'activate')
+        Wizard('ir.module.activate_upgrade').execute('upgrade')
+        Model.reset(config)
 
         # Create company
         eur = get_currency('EUR')
@@ -118,13 +132,13 @@ class Test(unittest.TestCase):
 
         # Create account category
         Tax = Model.get('account.tax')
+        ModelData = Model.get('ir.model.data')
+        template_id = ModelData.get_id('account_es', 'iva_sop_21_ser',
+            config.context)
         tax, = Tax.find([
             ('company', '=', company.id),
-            ('group.kind', '=', 'purchase'),
-            ('name', '=', 'IVA Deducible 21% (operaciones corrientes)'),
-            ('parent', '=', None),
-        ],
-                        limit=1)
+            ('template', '=', template_id),
+            ])
         ProductCategory = Model.get('product.category')
         account_category = ProductCategory(name="Account Category")
         account_category.accounting = True
